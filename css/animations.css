@@ -1,0 +1,76 @@
+/* =========================================================
+   animations.css — Keyframes e classes de animação
+   Controladas via IntersectionObserver em js/animations.js
+   ========================================================= */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes escalaSuave {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes deslizaEsquerda {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes deslizaDireita {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulsar {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(23, 92, 67, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(23, 92, 67, 0); }
+}
+
+/* Estado inicial (oculto) até entrar em viewport */
+.revelar { opacity: 0; }
+.revelar.fu { transform: translateY(28px); }
+.revelar.de { transform: translateX(-32px); }
+.revelar.dd { transform: translateX(32px); }
+.revelar.es { transform: scale(0.94); }
+
+/* Estado visível — disparado via classe .visivel adicionada por JS */
+.revelar.visivel {
+  animation: fadeUp 0.8s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.revelar.de.visivel { animation-name: deslizaEsquerda; }
+.revelar.dd.visivel { animation-name: deslizaDireita; }
+.revelar.es.visivel { animation-name: escalaSuave; }
+.revelar.fi.visivel { animation-name: fadeIn; }
+
+/* Atraso escalonado para grades (stagger) */
+.revelar[data-atraso="1"] { animation-delay: 0.08s; }
+.revelar[data-atraso="2"] { animation-delay: 0.16s; }
+.revelar[data-atraso="3"] { animation-delay: 0.24s; }
+.revelar[data-atraso="4"] { animation-delay: 0.32s; }
+.revelar[data-atraso="5"] { animation-delay: 0.4s; }
+.revelar[data-atraso="6"] { animation-delay: 0.48s; }
+
+.whatsapp-flutuante { animation: pulsar 2.6s infinite; }
+
+.girando { animation: girar 1s linear infinite; }
+
+/* Transições de entrada da navbar */
+.cabecalho { animation: fadeIn 0.6s ease; }
+
+/* Contadores numéricos (hero) */
+.num[data-contagem] { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .whatsapp-flutuante { animation: none; }
+}

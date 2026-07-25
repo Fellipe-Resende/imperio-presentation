@@ -1,0 +1,118 @@
+/* =========================================================
+   responsive.css — Ajustes de layout por breakpoint
+   Desktop grande (padrão) > 1200px
+   Notebook  : até 1200px
+   Tablet    : até 900px
+   Celular   : até 600px
+   ========================================================= */
+
+/* ---------- Notebook / Telas médias ---------- */
+@media (max-width: 1200px) {
+  .container { padding: 0 24px; }
+  .secao { padding: 96px 0; }
+  .grade-servicos { grid-template-columns: repeat(2, 1fr); }
+  .grade-diferenciais { grid-template-columns: repeat(2, 1fr); }
+  .grade-depoimentos { grid-template-columns: repeat(2, 1fr); }
+  .grade-galeria { grid-template-columns: repeat(2, 1fr); }
+  .layout-orcamento { grid-template-columns: 1fr; }
+  .painel-lateral { position: static; }
+  .rodape-grade { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .nav-lista, .nav-cta .btn-secundario { display: none; }
+  .menu-toggle { display: flex; }
+
+  .nav-principal { position: relative; }
+  .menu-mobile {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(340px, 84vw);
+    height: 100vh;
+    background: var(--verde-900);
+    padding: 100px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(.22,.61,.36,1);
+    z-index: 999;
+    box-shadow: -20px 0 50px rgba(0,0,0,0.3);
+  }
+  .menu-mobile.aberto { transform: translateX(0); }
+  .menu-mobile a {
+    color: rgba(255,255,255,0.88);
+    font-weight: 600;
+    font-size: 17px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .menu-mobile a.ativo { color: var(--dourado-claro); }
+  .menu-mobile .btn { margin-top: 28px; }
+  .menu-mobile-fundo {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 998; opacity: 0; visibility: hidden; transition: opacity var(--transicao), visibility var(--transicao);
+  }
+  .menu-mobile-fundo.aberto { opacity: 1; visibility: visible; }
+
+  .split { grid-template-columns: 1fr; gap: 48px; }
+  .split-imagem { order: -1; max-width: 420px; margin: 0 auto; }
+
+  .grade-servicos { grid-template-columns: 1fr; }
+  .grade-diferenciais { grid-template-columns: 1fr; }
+  .grade-depoimentos { grid-template-columns: 1fr; }
+  .grade-galeria { grid-template-columns: repeat(2, 1fr); }
+
+  .hero-metricas { gap: 32px; flex-wrap: wrap; }
+  .cta-final { flex-direction: column; text-align: center; padding: 56px 36px; }
+  .cta-final .acoes { justify-content: center; }
+
+  .rodape-grade { grid-template-columns: 1fr 1fr; }
+  .form-card { padding: 32px 26px; }
+  .linha-campos { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .container { padding: 0 20px; }
+  .secao { padding: 72px 0; }
+  .secao--sm { padding: 56px 0; }
+
+  h1 { font-size: clamp(30px, 8vw, 40px) !important; }
+  .cabecalho-secao h2 { font-size: 26px; }
+
+  .hero { min-height: 92vh; }
+  .hero-conteudo { padding-top: 96px; }
+  .hero-acoes { flex-direction: column; align-items: stretch; }
+  .hero-acoes .btn { width: 100%; }
+  .hero-metricas { gap: 22px; }
+  .hero-metrica .num { font-size: 26px; }
+
+  .hero-pequeno { min-height: 38vh; padding-bottom: 36px; }
+  .hero-pequeno .container { padding-top: 108px; }
+
+  .grade-galeria { grid-template-columns: 1fr; }
+  .filtros-galeria { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; }
+
+  .selo-flutuante { position: static; margin-top: -40px; margin-left: 16px; max-width: none; width: calc(100% - 32px); }
+
+  .rodape-grade { grid-template-columns: 1fr; gap: 36px; }
+  .rodape-base { flex-direction: column; text-align: center; }
+
+  .whatsapp-flutuante { width: 52px; height: 52px; bottom: 18px; right: 18px; }
+  .whatsapp-flutuante svg { width: 24px; height: 24px; }
+  .topo-btn { display: none; }
+
+  .painel-lateral { padding: 32px 26px; }
+  .diferencial { padding: 32px 24px; }
+
+  .lightbox { padding: 20px; }
+  .lightbox-fechar { top: 12px; right: 12px; }
+  .lightbox-nav.anterior { left: 6px; }
+  .lightbox-nav.proximo { right: 6px; }
+}
+
+@media (max-width: 380px) {
+  .hero-metricas { flex-direction: column; gap: 16px; }
+}
