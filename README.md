@@ -25,4 +25,4 @@ Este projeto foi desenvolvido com foco em performance, SEO local e conversão de
 ---
 
 Desevolvido por **Luiz Fellipe Silva Resende** 👋 
-[Meu LinkedIn] https://www.linkedin.com/in/luiz-fellipe-silva-resende-a7ba86424/
+[Meu LinkedIn](https://www.linkedin.com/in/luiz-fellipe-silva-resende-a7ba86424/)
