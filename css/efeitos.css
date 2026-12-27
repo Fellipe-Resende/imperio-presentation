@@ -167,6 +167,15 @@ section:not(.hero) .cta-final p { color: rgba(255,255,255,.78) !important; }
 .redes-sociais a { transition: transform .3s ease, background .3s ease; }
 .redes-sociais a:hover { transform: translateY(-4px); }
 
+/* Crédito da RB WEB, bem pequeno, numa linha só dele */
+.credito-rbweb {
+  flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 11px; opacity: .75; transition: opacity .3s ease;
+}
+.credito-rbweb:hover { opacity: 1; }
+.credito-rbweb img { width: 20px; height: auto; }
+.credito-rbweb .rbweb-nome { width: 58px; }
+
 @media (max-width: 768px) {
   .antes-depois { height: 520px; }
   .cta-final::before { background-size: auto 80%; }
