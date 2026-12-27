@@ -1,0 +1,184 @@
+/* =========================================================
+   efeitos.css — Efeitos metálicos, logo e animações
+   Este arquivo é carregado por ÚLTIMO, por isso ele "ganha" do style.css.
+   Quer mudar o dourado? Mexa só nas 4 cores abaixo.
+   ========================================================= */
+:root {
+  --ouro-escuro: #8F6B32;
+  --ouro: #C5A880;
+  --ouro-vivo: #DFB76C;
+  --ouro-luz: #FFF1CF;
+  --metal: linear-gradient(100deg, var(--ouro-escuro) 0%, var(--ouro-vivo) 22%, var(--ouro-luz) 38%, var(--ouro) 52%, var(--ouro-escuro) 72%, var(--ouro-vivo) 100%);
+  --aco: linear-gradient(135deg, #1b1b1b 0%, #2f2f2f 28%, #161616 52%, #2a2a2a 78%, #121212 100%);
+}
+
+@keyframes metalPassa   { to { background-position: -200% 0; } }
+@keyframes reflexo      { 0%, 62% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(330%) skewX(-18deg); } }
+@keyframes reflexoLogo  { 0%, 55% { background-position: 160% 0; } 100% { background-position: -80% 0; } }
+@keyframes logoFlutua   { 50% { transform: translateY(-12px); } }
+@keyframes logoEntra    { from { opacity: 0; transform: perspective(900px) rotateY(-75deg) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes reguaDesce   { from { transform: translateY(-102%); } to { transform: none; } }
+@keyframes luzPassa     { from { transform: translateX(-60vw); } to { transform: translateX(130vw); } }
+
+/* ---------- Barra dourada que mostra quanto da página já rolou ---------- */
+.barra-progresso {
+  position: fixed; top: 0; left: 0; z-index: 99999;
+  width: 100%; height: 3px; pointer-events: none;
+  background: var(--metal);
+  transform: scaleX(0); transform-origin: left;
+}
+
+/* ---------- Texto em dourado metálico ---------- */
+.hero h1 em, .hero h1 span, .hero-pequeno h1 em, .hero-pequeno h1 span,
+.num:has([data-contagem]) {
+  background: var(--metal) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: metalPassa 7s linear infinite;
+}
+.hero h1 em, .hero h1 span { padding-right: .08em; }
+.num:has([data-contagem]) { width: fit-content; }
+[style*="text-align: center"] .num { margin-left: auto !important; margin-right: auto !important; }
+
+/* ---------- Botão dourado com reflexo ---------- */
+.btn-primario {
+  position: relative; overflow: hidden;
+  background: linear-gradient(100deg, #b08d57 0%, #e3c388 30%, #f3dfb4 48%, #cfa968 70%, #b08d57 100%) !important;
+  color: #1a1408 !important;
+  box-shadow: 0 10px 24px rgba(184,146,75,.32), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(90,60,15,.45) !important;
+}
+.btn-primario::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  animation: reflexo 4.5s ease-in-out infinite;
+}
+.btn:active { transform: scale(.97); }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ouro-vivo), transparent); opacity: .55;
+}
+/* sem blur: ele prenderia o menu do celular dentro do cabeçalho */
+.cabecalho.rolado { backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; padding: 4px 0; }
+
+/* ---------- Logo com reflexo de luz (usada no topo e no rodapé) ---------- */
+.logo-brilho { position: relative; display: block; flex-shrink: 0; }
+.logo-brilho img { display: block; width: 100%; height: auto; }
+.logo-brilho::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.85) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat;
+  -webkit-mask: url("../img/logo-leve.webp") center / 100% 100% no-repeat;
+          mask: url("../img/logo-leve.webp") center / 100% 100% no-repeat;
+  animation: reflexoLogo 5s ease-in-out infinite;
+}
+
+/* ---------- Topo do Início: réguas de forro que se montam + logo ---------- */
+.hero-reguas { position: absolute; inset: 0; display: flex; overflow: hidden; pointer-events: none; }
+.hero-reguas i {
+  flex: 1;
+  background: linear-gradient(90deg, #0c0c0c 0, #262626 6%, #1b1b1b 45%, #212121 88%, #060606 100%);
+  animation: reguaDesce .9s cubic-bezier(.2,.75,.2,1) backwards;
+  animation-delay: calc(var(--i) * 65ms);
+}
+.hero-reguas::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 45vw; z-index: 1;
+  background: linear-gradient(100deg, transparent, rgba(223,183,108,.16), rgba(255,241,207,.2), rgba(223,183,108,.16), transparent);
+  animation: luzPassa 8s 1.2s ease-in-out infinite backwards;
+}
+.hero-reguas::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(90deg, rgba(12,12,12,.72), rgba(12,12,12,.25) 65%, rgba(12,12,12,.1));
+}
+.hero > .container { position: relative; z-index: 3; }
+
+.hero-logo { width: 130px; margin: 0 auto 32px; animation: logoEntra 1.2s .55s cubic-bezier(.2,.75,.2,1) backwards; }
+.hero-logo .logo-brilho { animation: logoFlutua 6s 1.8s ease-in-out infinite; filter: drop-shadow(0 16px 30px rgba(223,183,108,.28)); }
+
+@media (min-width: 1025px) {
+  .hero-conteudo { display: grid; grid-template-columns: 1fr 300px; column-gap: 70px; }
+  .hero-conteudo > * { grid-column: 1; }
+  .hero-conteudo > .hero-logo { grid-column: 2; grid-row: 1 / 5; width: 290px; margin: 0; align-self: center; }
+  .hero-conteudo > .hero-metricas { grid-column: 1 / -1; }
+
+  /* Logo discreta no topo das outras páginas */
+  .hero:not(:has(.hero-logo)), .hero-pequeno { position: relative; overflow: hidden; }
+  .hero:not(:has(.hero-logo))::after, .hero-pequeno::after {
+    content: ""; position: absolute; right: 7%; top: 50%; width: 190px; height: 296px;
+    background: url("../img/logo-leve.webp") center / contain no-repeat;
+    opacity: .2; transform: translateY(-50%);
+  }
+}
+
+/* ---------- Cartões ---------- */
+.inclina { transition: transform .25s ease-out, box-shadow .35s ease; }
+.inclina.mexendo {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) !important;
+  box-shadow: 0 22px 44px rgba(0,0,0,.16), 0 0 0 1px rgba(223,183,108,.6) !important;
+}
+.card-servico::before { background: var(--metal); }
+.card-servico.em-foco::before { transform: scaleX(1); }
+.card-servico .icone, .card-servico:hover .icone {
+  background: var(--aco);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 14px rgba(0,0,0,.18);
+}
+.card-servico .icone svg, .card-servico:hover .icone svg { stroke: var(--ouro-vivo); transition: transform .5s cubic-bezier(.2,.75,.2,1); }
+.card-servico:hover .icone svg, .card-servico.em-foco .icone svg { transform: scale(1.18) rotate(-6deg); }
+
+.card-servico .icone svg * { stroke: var(--ouro-vivo) !important; }
+
+/* Traço dourado dos títulos cresce quando aparece */
+.eyebrow::before { transform-origin: left; transition: transform .9s .3s cubic-bezier(.2,.75,.2,1); }
+.revelar:not(.visivel) .eyebrow::before, .eyebrow.revelar:not(.visivel)::before { transform: scaleX(0); }
+
+/* ---------- Chamada para orçamento: painel de aço com a logo ao fundo ---------- */
+.cta-final { background: var(--aco) !important; border: 1px solid rgba(223,183,108,.45); box-shadow: 0 24px 60px rgba(0,0,0,.22); }
+.cta-final::before { background: url("../img/logo-leve.webp") 50% 50% / auto 125% no-repeat; opacity: .13; }
+.cta-final::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 30%; z-index: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,241,207,.13), transparent);
+  animation: reflexo 7s ease-in-out infinite;
+}
+section:not(.hero) .cta-final h2 { color: #fff !important; }
+section:not(.hero) .cta-final p { color: rgba(255,255,255,.78) !important; }
+
+/* ---------- Galeria ---------- */
+.filtro-btn.ativo { background: var(--aco) !important; border-color: var(--ouro-vivo) !important; color: var(--ouro-vivo) !important; }
+
+/* A foto ampliada fica por cima do cabeçalho (antes ele tapava o X de fechar) */
+.lightbox { z-index: 100000; }
+
+/* Antes e depois: o controle invisível cobre a foto toda, então dá para arrastar em qualquer lugar */
+.antes-depois .rotulo { background: rgba(0,0,0,.72); }
+.antes-depois .rotulo.depois { background: linear-gradient(100deg, #b08d57, #f3dfb4, #cfa968); color: #1a1408; }
+.antes-depois .divisor { background: linear-gradient(180deg, var(--ouro-escuro), var(--ouro-luz), var(--ouro-escuro)); box-shadow: 0 0 18px rgba(223,183,108,.7); }
+.antes-depois .alca { width: 52px; height: 52px; background: linear-gradient(135deg, #f3dfb4, #b08d57); color: #1a1408; }
+.antes-depois .alca svg { stroke: #1a1408; }
+.antes-depois-slider { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.antes-depois-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 52px; height: 780px; }
+.antes-depois-slider::-moz-range-thumb { width: 52px; height: 780px; border: 0; }
+.antes-depois:focus-within .alca { outline: 3px solid var(--ouro-luz); outline-offset: 3px; }
+
+/* ---------- Rodapé ---------- */
+.rodape { position: relative; }
+.rodape::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--metal) 0 0 / 200% 100%; animation: metalPassa 9s linear infinite; }
+.rodape .logo-brilho { width: 64px; }
+.redes-sociais a { transition: transform .3s ease, background .3s ease; }
+.redes-sociais a:hover { transform: translateY(-4px); }
+
+@media (max-width: 768px) {
+  .antes-depois { height: 520px; }
+  .cta-final::before { background-size: auto 80%; }
+  .rodape .logo-brilho { width: 76px; }
+
+  /* Menu do celular: logo e nome em cima, links embaixo, sem um cobrir o outro */
+  .nav-principal .menu-logo-top-mobile { position: static !important; margin: -50px 0 24px !important; padding-right: 40px !important; }
+  .nav-principal .menu-logo-top-mobile span { color: var(--ouro) !important; font-family: var(--fonte-display); font-weight: 600; }
+  .nav-principal .logo-top-img { max-height: 64px !important; }
+}
+
+/* Quem desligou animações no aparelho vê o site parado, sem nada escondido */
+@media (prefers-reduced-motion: reduce) {
+  .hero-reguas::before, .btn-primario::after, .cta-final::after, .logo-brilho::after { display: none; }
+}

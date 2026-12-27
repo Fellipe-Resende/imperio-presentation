@@ -149,37 +149,38 @@
       var divisor = antesDepois.querySelector(".divisor");
       var controle = antesDepois.querySelector(".antes-depois-slider");
 
+      /* percentual = posição da linha: ANTES fica à esquerda, DEPOIS à direita */
       function definirPosicao(percentual) {
-        percentual = Math.max(0, Math.min(100, percentual));
-        camadaDepois.style.clipPath = "inset(0 " + (100 - percentual) + "% 0 0)";
+        camadaDepois.style.clipPath = "inset(0 0 0 " + percentual + "%)";
         divisor.style.left = percentual + "%";
       }
       definirPosicao(50);
 
-      if (controle) {
-        controle.addEventListener("input", function () {
-          definirPosicao(Number(controle.value));
-        });
-      }
-
-      var arrastando = false;
-      function calcularPercentual(clienteX) {
-        var retangulo = antesDepois.getBoundingClientRect();
-        return ((clienteX - retangulo.left) / retangulo.width) * 100;
-      }
-      divisor.addEventListener("mousedown", function () { arrastando = true; });
-      window.addEventListener("mouseup", function () { arrastando = false; });
-      window.addEventListener("mousemove", function (e) {
-        if (!arrastando) return;
-        definirPosicao(calcularPercentual(e.clientX));
-        if (controle) controle.value = calcularPercentual(e.clientX);
+      /* O controle cobre a foto toda: serve para mouse, dedo e teclado */
+      var mexeu = false;
+      controle.addEventListener("input", function () {
+        mexeu = true;
+        definirPosicao(Number(controle.value));
       });
-      divisor.addEventListener("touchstart", function () { arrastando = true; }, { passive: true });
-      window.addEventListener("touchend", function () { arrastando = false; });
-      window.addEventListener("touchmove", function (e) {
-        if (!arrastando || !e.touches[0]) return;
-        definirPosicao(calcularPercentual(e.touches[0].clientX));
-      }, { passive: true });
+
+      /* Na primeira vez que aparece, a linha balança sozinha para mostrar que arrasta */
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var obsDica = new IntersectionObserver(function (entradas) {
+          if (!entradas[0].isIntersecting) return;
+          obsDica.disconnect();
+          var inicio = null;
+          requestAnimationFrame(function balancar(agora) {
+            if (mexeu) return;
+            if (!inicio) inicio = agora;
+            var t = Math.min((agora - inicio) / 2600, 1);
+            var pos = 50 - Math.sin(t * Math.PI * 2) * 28 * (1 - t * 0.4);
+            definirPosicao(pos);
+            controle.value = pos;
+            if (t < 1) requestAnimationFrame(balancar);
+          });
+        }, { threshold: 0.5 });
+        obsDica.observe(antesDepois);
+      }
     }
 
   });
